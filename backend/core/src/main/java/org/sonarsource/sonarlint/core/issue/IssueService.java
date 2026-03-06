@@ -169,6 +169,7 @@ public class IssueService {
           serverConnection.withClientApi(serverApi -> serverApi.issue().changeStatus(issueKey, reviewStatus, cancelMonitor));
           return;
         } catch (NotFoundException ex) {
+          LOG.error("Test error", e);
           throw issueNotFoundException(issueKey);
         }
       }
